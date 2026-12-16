@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [BBC Article API](#bbc-article-api) | `/v2/bbc/article` | 1 | Read one BBC story |
-| [BBC Search API](#bbc-search-api) | `/v2/bbc/search` | 1 | List BBC News stories from the front page, a section URL, or a keyword search. |
+| [BBC Article API](#bbc-article-api) | `/v2/bbc/article` | 100 | Read one BBC story |
+| [BBC Search API](#bbc-search-api) | `/v2/bbc/search` | 100 | List BBC News stories from the front page, a section URL, or a keyword search. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one BBC story: headline, byline, timestamps, topics, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/bbc/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/bbc/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -179,7 +179,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List BBC News stories from the front page, a section URL, or a keyword search.
 
-`GET | POST https://api.piloterr.com/v2/bbc/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/bbc/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -351,7 +351,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/bbc/article` **1**, `/v2/bbc/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/bbc/article` **100**, `/v2/bbc/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the BBC API return?
 
