@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.bbc.com/news/articles/cmkgk17zkgqeo',
+    'query' => 'https://www.bbc.com/news/articles/c6wyy9080x2mo',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/bbc/article?' . $params);

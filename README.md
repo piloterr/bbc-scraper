@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="BBC Scraper API by Piloterr – scrape BBC data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bbc-scraper"><img src="images/banner.png" alt="BBC Scraper API by Piloterr – scrape BBC data as JSON" width="100%"></a>
 </p>
 
 # BBC Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr BBC Scraper API** lets you extract public data from BBC as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **BBC Article API** — Read one BBC story: headline, byline, timestamps, topics, and paragraphs.
-- **BBC Search API** — List BBC News stories from the front page, a section URL, or a keyword search.
+- **BBC Article API** — Get the headline, authors, dates, section, topics, image and full text of a BBC article from its URL, for media monitoring or text analysis.
+- **BBC Search API** — List BBC stories matching a keyword, or shown on a section page or the News front, with titles, URLs and dates, to discover and track coverage.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [BBC Article API](#bbc-article-api) | `/v2/bbc/article` | 100 | Read one BBC story |
-| [BBC Search API](#bbc-search-api) | `/v2/bbc/search` | 100 | List BBC News stories from the front page, a section URL, or a keyword search. |
+| [BBC Article API](#bbc-article-api) | `/v2/bbc/article` | 100 | Get the headline, authors, dates, section, topics, image and full text of a BBC article from its URL, for media monitoring or text analysis. |
+| [BBC Search API](#bbc-search-api) | `/v2/bbc/search` | 100 | List BBC stories matching a keyword, or shown on a section page or the News front, with titles, URLs and dates, to discover and track coverage. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## BBC Article API
 
-Read one BBC story: headline, byline, timestamps, topics, and paragraphs.
+Get the headline, authors, dates, section, topics, image and full text of a BBC article from its URL, for media monitoring or text analysis.
 
 `GET | POST https://api.piloterr.com/v2/bbc/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one BBC story: headline, byline, timestamps, topics, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | BBC article URL from search, for example https://www.bbc.com/news/articles/cmkgk17zkgqeo. |
+| `query` | string | ✅ | Full URL of a story on bbc.com or bbc.co.uk, or a path starting with a slash, such as a url value returned by BBC Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/bbc/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
+        "query": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
     },
     timeout=120,
 )
@@ -100,7 +100,7 @@ type BbcArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
+  "query": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/bbc/article?${params}`, {
@@ -121,7 +121,7 @@ POST https://api.piloterr.com/v2/bbc/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.bbc.com/news/articles/cmkgk17zkgqeo"}
+{"query": "https://www.bbc.com/news/articles/c6wyy9080x2mo"}
 ```
 </details>
 
@@ -131,28 +131,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "urn:bbc:optimo:asset:cmkgk17zkgqeo",
-  "url": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
-  "title": "Hamas military chief killed in overnight Gaza strike",
+  "id": "urn:bbc:optimo:asset:c6wyy9080x2mo",
+  "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
+  "title": "Megaspeed: Singapore becomes first country to charge firm in Nvidia scandal",
   "topics": [
     {
-      "url": "https://www.bbc.com/news/topics/cnx753jen5zt",
-      "title": "Hamas"
+      "url": "https://www.bbc.com/news/topics/c4nrdv135zet",
+      "title": "International Business"
+    },
+    {
+      "url": "https://www.bbc.com/news/topics/c302m85qe3yt",
+      "title": "Singapore"
     }
   ],
   "authors": [
     "example"
   ],
-  "section": "Middle East",
-  "image_url": "https://ichef.bbci.co.uk/news/480/cpsprodpb/464a/live/ddbe78a0-f0cf-11f1-a094-5fdc692f3e33.jpg",
+  "section": "Business",
+  "image_url": "https://ichef.bbci.co.uk/news/480/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
   "paragraphs": [
-    "Israel killed the leader of Hamas's military wing in Gaza City in an overnight strike, the Israel Defense Forces (IDF) said on Sunday.",
-    "Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz said Nafez Sabih was targeted in a joint operation by the IDF and Shin…"
+    "Singapore has brought criminal charges against Megaspeed, the technology firm at the centre of Nvidia's unfolding scandal.",
+    "Megaspeed was a little-known firm based in Singapore until October, when it emerged that Nvidia's chief executive Jensen Huang had an aff…"
   ],
-  "updated_at": "2026-12-06T12:17:02Z",
-  "word_count": 447,
-  "description": "The IDF says Nafez Sabih, the head of Hamas's military wing, was killed \"to remove the threat he posed\".",
-  "published_at": "2026-12-06T07:26:23Z"
+  "updated_at": "2026-12-28T03:37:58Z",
+  "word_count": 621,
+  "description": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+  "published_at": "2026-12-28T02:47:31Z"
 }
 ```
 
@@ -160,24 +164,24 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `title` | string |  |
-| `topics[]` | object[] |  |
+| `id` | string | BBC identifier of the story. |
+| `url` | string | URL of the story, without query string. |
+| `title` | string | Headline of the story. |
+| `topics[]` | object[] | Topics tagged on the story, each with a title and the url of the topic page. |
 | `topics[].url` | string |  |
 | `topics[].title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `updated_at` | string |  |
-| `word_count` | integer |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `authors` | string[] | Byline as printed by the page; one entry can hold several names. |
+| `section` | string | Section of the site, such as Business, when the page names one. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update in UTC, ISO 8601. |
+| `word_count` | integer | Number of words reported by the page. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | First publication date and time in UTC, ISO 8601. |
 
 ## BBC Search API
 
-List BBC News stories from the front page, a section URL, or a keyword search.
+List BBC stories matching a keyword, or shown on a section page or the News front, with titles, URLs and dates, to discover and track coverage.
 
 `GET | POST https://api.piloterr.com/v2/bbc/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -185,8 +189,8 @@ List BBC News stories from the front page, a section URL, or a keyword search.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a BBC section URL, or empty for the BBC News front. |
-| `page` | number | — | Page number for a keyword search. Starts at 1. Example: 2. |
+| `query` | string | — | A keyword, or the URL of a page on bbc.com or bbc.co.uk. Empty reads the BBC News front page. |
+| `page` | number | — | Page number for a keyword search, starting at 1. |
 
 ### Python example
 
@@ -225,7 +229,7 @@ type BbcSearch = {
     content_type?: string;
   }[];
   pagination?: {
-    next?: unknown;
+    next?: string;
     page?: number;
     per_page?: number;
     total_pages?: unknown;
@@ -267,21 +271,32 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "urn:bbc:optimo:asset:cmy0e526n42jo",
-      "url": "https://www.bbc.com/news/articles/cmy0e526n42jo",
-      "title": "Crowds gather on Bondi Beach to mark anniversary of mass shooting",
+      "id": "w3ct99jl",
+      "url": "https://www.bbc.com/audio/play/w3ct99jl",
+      "title": "The Climate Question explains: Renewable energy",
       "is_live": false,
-      "section": "Australia",
-      "image_url": "https://ichef.bbci.co.uk/news/480/cpsprodpb/2c88/live/2eb74670-f165-11f1-8477-69f8b8f099c0.jpg",
-      "updated_at": "2026-12-06T10:51:18Z",
-      "description": "Thousands gathered in Sydney to commemorate a year since a deadly mass shooting at a Hanukkah celebration.",
+      "section": "Factual",
+      "image_url": "https://ichef.bbci.co.uk/images/ic/{recipe}/p0psbcxj.jpg",
+      "updated_at": "2026-12-13T00:00:00Z",
+      "description": "Ten of the most popular questions on the technology set to power our future",
+      "content_type": "audio"
+    },
+    {
+      "id": "urn:pubpipe:wwverticals:article:future/article/20261218-10-quiet-climate-and-nature-wins-in-2026",
+      "url": "https://www.bbc.com/future/article/20261218-10-quiet-climate-and-nature-wins-in-2026",
+      "title": "10 quiet climate and nature wins in 2026",
+      "is_live": false,
+      "section": "Future",
+      "image_url": "https://ichef.bbci.co.uk/images/ic/1920xn/p0pv0h8b.jpg",
+      "updated_at": "2026-12-21T10:00:00Z",
+      "description": "The impacts of climate change have been stark this year – but there have also been positive breakthroughs that may have slipped under you…",
       "content_type": "article"
     }
   ],
   "pagination": {
-    "next": null,
+    "next": "https://www.bbc.com/search?q=climate&page=2",
     "page": 1,
-    "per_page": 35,
+    "per_page": 9,
     "total_pages": null,
     "total_results": null
   }
@@ -292,7 +307,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Entries of the page. Each has title and url, and when available id, description, image_url, section, content_type, is_live and updated_at. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
@@ -302,8 +317,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].updated_at` | string |  |
 | `results[].description` | string |  |
 | `results[].content_type` | string |  |
-| `pagination` | object |  |
-| `pagination.next` | null |  |
+| `pagination` | object | page, per_page (number of results returned), total_results and total_pages (null), and next, the BBC URL of the following search page or null. |
+| `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | null |  |
@@ -336,7 +351,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — BBC plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — BBC plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -352,7 +367,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/bbc/article` **100**, `/v2/bbc/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/bbc/article` **100**, `/v2/bbc/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper) for plans.
 
 ### What data does the BBC API return?
 
@@ -395,20 +410,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bbc-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bbc-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bbc-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>BBC is a trademark of its respective owner. This repository is not affiliated with or endorsed by BBC. Examples are released under the MIT license.</sub>

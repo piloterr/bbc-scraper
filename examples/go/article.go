@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.bbc.com/news/articles/cmkgk17zkgqeo")
+	params.Set("query", "https://www.bbc.com/news/articles/c6wyy9080x2mo")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/bbc/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

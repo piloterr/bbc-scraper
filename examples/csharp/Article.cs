@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.bbc.com/news/articles/cmkgk17zkgqeo");
+    "query=" + Uri.EscapeDataString("https://www.bbc.com/news/articles/c6wyy9080x2mo");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/bbc/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

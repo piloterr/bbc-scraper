@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.bbc.com/news/articles/cmkgk17zkgqeo");
+        String query = "query=" + enc("https://www.bbc.com/news/articles/c6wyy9080x2mo");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/bbc/article?" + query))

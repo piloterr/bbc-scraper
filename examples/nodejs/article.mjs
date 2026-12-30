@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
+  "query": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/bbc/article?${params}`, {

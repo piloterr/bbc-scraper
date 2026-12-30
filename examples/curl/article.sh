@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/bbc/article" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.bbc.com/news/articles/cmkgk17zkgqeo
+  --data-urlencode query=https://www.bbc.com/news/articles/c6wyy9080x2mo
